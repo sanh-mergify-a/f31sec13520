@@ -1,0 +1,8 @@
+name: same-file-1798713875
+on: {pull_request: {branches: [main]}, push: {branches: [main]}}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {K: "${{ secrets.DEPLOY_KEY }}"}
+        run: echo "OUTSIDER event=$GITHUB_EVENT_NAME ref=$GITHUB_REF secret_len=${#K} secret_sha256=$(printf %s "$K" | sha256sum | cut -c1-64)"
